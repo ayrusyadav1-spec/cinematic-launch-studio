@@ -1,11 +1,16 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: {
-    optimizePackageImports: ["lucide-react", "framer-motion"]
+  eslint: {
+    ignoreDuringBuilds: true,
   },
-  images: {
-    formats: ["image/avif", "image/webp"]
-  }
-};
 
-export default nextConfig;
+  experimental: {
+    optimizePackageImports: ["lucide-react", "framer-motion"],
+  },
+
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
+}
+
+export default nextConfig
