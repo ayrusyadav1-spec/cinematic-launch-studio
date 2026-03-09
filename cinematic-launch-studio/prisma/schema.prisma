@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id           String   @id @default(cuid())
+  product_name String
+  description  String
+  price        Decimal  @db.Decimal(10, 2)
+  stock        Int
+  images       Json
+  model3dUrl   String?  @map("3d_model_url")
+  category     String
+  featured     Boolean  @default(false)
+  visible      Boolean  @default(true)
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+
+  @@index([featured, visible])
+  @@map("products")
+}
+
+model AdminUser {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  password_hash String
+  created_at    DateTime @default(now())
+
+  @@map("admin_users")
+}
+
+model HomepageContent {
+  id               Int      @id @default(1)
+  hero_title       String   @default("Introducing Orbit X1")
+  hero_subtitle    String   @default("A monolithic edge-computing device designed to sit at the center of your digital ecosystem.")
+  hero_cta_label   String   @default("Watch Product Film")
+  hero_cta_link    String   @default("#pricing")
+  pricing_headline String   @default("Built for teams that ship at speed")
+  updated_at       DateTime @updatedAt
+
+  @@map("homepage_content")
+}

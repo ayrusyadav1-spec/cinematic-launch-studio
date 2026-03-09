@@ -1,0 +1,249 @@
+:root {
+  --bg-navy: #0c1b3a;
+  --bg-night: #081126;
+  --ticket-gold: #f6b418;
+  --ticket-gold-soft: #ffd874;
+  --ink: #0f172a;
+  --ink-soft: #475569;
+  --white: #fefeff;
+  --panel: #fbfcff;
+  --operator: #0ea5e9;
+  --operator-deep: #0369a1;
+  --equals: #f97316;
+  --equals-deep: #c2410c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Rajdhani", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 20% 20%, #1e3a8a 0 20%, transparent 40%),
+    radial-gradient(circle at 82% 78%, #0284c7 0 22%, transparent 42%),
+    linear-gradient(135deg, var(--bg-night), var(--bg-navy) 55%, #102a56);
+}
+
+.stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.ticket-shell {
+  width: min(420px, 100%);
+  background: linear-gradient(180deg, #fff 0%, var(--panel) 100%);
+  border-radius: 24px;
+  padding: 1.15rem;
+  box-shadow:
+    0 28px 58px rgba(2, 8, 23, 0.42),
+    inset 0 0 0 2px rgba(12, 27, 58, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.ticket-shell::before,
+.ticket-shell::after {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-navy);
+  top: 44%;
+}
+
+.ticket-shell::before {
+  left: -14px;
+}
+
+.ticket-shell::after {
+  right: -14px;
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  background: linear-gradient(135deg, var(--ticket-gold), var(--ticket-gold-soft));
+  border-radius: 14px;
+  padding: 0.7rem 0.8rem;
+}
+
+.event-lines {
+  min-width: 0;
+}
+
+.event-title {
+  margin: 0;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.45rem;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+}
+
+.event-subtitle {
+  margin: 0.18rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #5c3f00;
+  letter-spacing: 0.03em;
+}
+
+.cup-mark {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+
+.cup-mark svg {
+  width: 34px;
+  height: 34px;
+  fill: #8a5d00;
+}
+
+.perforation {
+  height: 6px;
+  margin: 0.8rem 0;
+  background:
+    radial-gradient(circle, rgba(12, 27, 58, 0.18) 2px, transparent 2.5px)
+    left center / 10px 6px repeat-x;
+}
+
+.display-wrap {
+  background: #f5f9ff;
+  border: 1px solid #dbe7fb;
+  border-radius: 12px;
+  padding: 0.7rem 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+.history {
+  margin: 0;
+  min-height: 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.display {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: clamp(2rem, 5.8vw, 2.7rem);
+  line-height: 1.1;
+  text-align: right;
+  font-weight: 700;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.key {
+  border: 0;
+  border-radius: 11px;
+  min-height: 3rem;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: #0f172a;
+  background: #e7f0ff;
+  box-shadow: inset 0 -2px 0 rgba(15, 23, 42, 0.15);
+  transition: transform 0.08s ease, filter 0.2s ease;
+}
+
+.key:hover {
+  filter: brightness(1.03);
+}
+
+.key:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.key.operator {
+  background: linear-gradient(180deg, var(--operator), var(--operator-deep));
+  color: var(--white);
+}
+
+.key.utility {
+  background: linear-gradient(180deg, #64748b, #334155);
+  color: var(--white);
+}
+
+.key.equals {
+  background: linear-gradient(180deg, var(--equals), var(--equals-deep));
+  color: var(--white);
+}
+
+.key.zero {
+  grid-column: span 2;
+}
+
+.ticket-footer {
+  margin-top: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stamp {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  color: #0f172a;
+  border: 2px dashed #94a3b8;
+  border-radius: 8px;
+  padding: 0.22rem 0.46rem;
+}
+
+.cricket-ball {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, #fd9287 0 10%, #d11f11 45%, #8c0b08 100%);
+  position: relative;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+
+.cricket-ball::before,
+.cricket-ball::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  width: 2px;
+  background: #fff6e9;
+}
+
+.cricket-ball::before {
+  left: 17px;
+}
+
+.cricket-ball::after {
+  left: 21px;
+}
+
+@media (max-width: 420px) {
+  .ticket-shell {
+    border-radius: 18px;
+    padding: 0.95rem;
+  }
+
+  .key {
+    min-height: 2.7rem;
+  }
+}
